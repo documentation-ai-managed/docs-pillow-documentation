@@ -1,0 +1,131 @@
+---
+title: Advanced Features and Concepts
+description: Explore deeper functionalities and best practices for effective documentation management in Pillow.
+---
+
+## Overview
+
+Unlock Pillow's advanced capabilities to streamline your documentation workflow. You gain powerful search tools, seamless export options, deep customization, and robust integrations. These features help you manage large documentation sites efficiently while maintaining a professional appearance.
+
+<Columns cols={3}>
+  <Card title="Search Tools" icon="search" href="#search-tools">
+    Find content instantly across your docs.
+  </Card>
+  <Card title="Export & Share" icon="download" href="#exporting">
+    Generate PDFs or share live previews.
+  </Card>
+  <Card title="Customize" icon="palette" href="#customization">
+    Tailor themes and layouts to your brand.
+  </Card>
+</Columns>
+
+## Search and Navigation Tools
+
+Pillow's search engine indexes your entire documentation space. You configure it via the dashboard to enable fuzzy matching and highlighting.
+
+### Enable Advanced Search
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to your workspace settings.
+  </Step>
+  <Step title="Toggle Features" icon="toggle-right">
+    Enable fuzzy search and autocomplete.
+  </Step>
+  <Step title="Reindex" icon="refresh-cw">
+    Trigger a full reindex for new content.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use `minSearchLength={3}` in your config to optimize performance for large sites.
+</Callout>
+
+## Exporting and Sharing Docs
+
+Export your documentation as PDF, HTML, or Markdown archives. Share live previews via public links without exposing your workspace.
+
+```javascript
+// Example export configuration
+const exportConfig = {
+  format: 'pdf',
+  includeToc: true,
+  watermark: 'Confidential'
+};
+```
+
+<Expandable title="Advanced Export Options" default-open="false">
+  Select pages selectively or apply custom CSS during export.
+</Expandable>
+
+## Customization Options
+
+Tailor Pillow's appearance with themes, custom CSS, and layouts.
+
+<Tabs>
+  <Tab title="Themes" icon="palette">
+    Choose from predefined themes or create your own.
+
+    ```css
+    /* Custom theme example */
+    .docs-root {
+      --brand-color: #3B82F6;
+      font-family: 'Inter', sans-serif;
+    }
+    ```
+  </Tab>
+  <Tab title="Layouts" icon="layout">
+    Switch between sidebar, topnav, or full-width layouts.
+  </Tab>
+  <Tab title="Components" icon="components">
+    Override default components with your JSX.
+
+    ```jsx
+    <CustomCallout kind="success">
+      Your custom content here.
+    </CustomCallout>
+    ```
+  </Tab>
+</Tabs>
+
+## Integration with Other Tools
+
+Connect Pillow to GitHub, Slack, or Zapier for automated workflows.
+
+<CodeGroup tabs="GitHub,Slack,Zapier">
+  ```javascript
+  // GitHub webhook for auto-sync
+  app.post('/webhook/github', (req, res) => {
+    if (req.body.ref === 'refs/heads/main') {
+      syncDocs();
+    }
+    res.status(200).send('OK');
+  });
+  ```
+  ```javascript
+  // Slack notification on publish
+  await slack.chat.postMessage({
+    channel: '#docs',
+    text: 'New docs published: https://docs.pillow.app/changelog'
+  });
+  ```
+  ```javascript
+  // Zapier trigger example
+  zapier.trigger('docs_updated', {
+    docId: 'abc123',
+    url: 'https://docs.pillow.app/advanced'
+  });
+  ```
+</CodeGroup>
+
+| Integration | Use Case | Setup Time |
+|-------------|----------|------------|
+| GitHub | Auto-deploy on push | 5 minutes |
+| Slack | Notify on updates | 2 minutes |
+| Zapier | Custom automations | 10 minutes |
+
+<Callout kind="info">
+  Store your webhook URLs securely as `{WEBHOOK_URL}` environment variables.
+</Callout>
+
+These advanced features empower you to scale your documentation effortlessly. Start with search enhancements, then explore customizations for a branded experience.

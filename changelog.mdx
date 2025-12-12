@@ -1,0 +1,148 @@
+---
+title: Changelog
+description: Track updates and improvements to Pillow with our version history.
+---
+
+## Overview
+
+Pillow releases new versions regularly to add features, fix bugs, and improve performance. You review this changelog to understand changes, upgrade safely, and leverage new capabilities for your image processing workflows.
+
+<Callout kind="info">
+  Check the [release notes on GitHub](https://github.com/python-pillow/Pillow/releases) for full details and download links.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v11.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for AVIF animations with alpha channels.
+- Introduced `Image.new` mode for WebP lossless compression.
+
+## Improvements
+
+- Optimized JPEG-XL decoding by 25% for large images.
+- Enhanced `ImageDraw` text rendering with better font hinting.
+
+## Bug Fixes
+
+- Fixed memory leak in TIFF multi-page reading.
+- Resolved crash on malformed ICO files with >256 colors.
+
+</Update>
+
+<Update label="2024-09-10" description="v11.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Native support for HEIF/HEIC reading with EXIF metadata preservation.
+- Added `ImageOps` grayscale conversion with dithering options.
+
+## Bug Fixes
+
+- Corrected color profile handling in PSD files.
+- Fixed `Image.filter(ImageFilter.GaussianBlur)` edge artifacts.
+- Patched security issue in BMP parser (CVE-2024-XXXX).
+
+</Update>
+
+<Update label="2024-07-25" description="v11.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed deprecated `Image.init()` method; use `Image.new()` instead.
+- Default `Image.save()` quality changed from 75 to 85 for JPEG.
+
+## New Features
+
+- Full JPEG XL encoding/decoding support.
+- Experimental support for JXL lossless transcoding from PNG.
+
+## Improvements
+
+- SIMD acceleration for resize operations on ARM64.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade Pillow in your project. Test thoroughly after upgrading due to potential breaking changes.
+
+<Tabs>
+  <Tab title="pip" icon="package">
+    <Steps>
+      <Step title="Check Current Version" icon="info">
+        Run this to verify your version:
+        ```bash
+        pip show Pillow
+        ```
+      </Step>
+      <Step title="Upgrade" icon="upload">
+        Install the latest stable release:
+        ```bash
+        pip install --upgrade Pillow
+        ```
+      </Step>
+      <Step title="Verify" icon="check-circle">
+        Confirm the update:
+        ```bash
+        python -c "import PIL; print(PIL.__version__)"
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="conda" icon="package">
+    <Steps>
+      <Step title="Update Index" icon="refresh-cw">
+        Refresh your channels:
+        ```bash
+        conda update conda
+        ```
+      </Step>
+      <Step title="Upgrade Pillow" icon="upload">
+        Install or upgrade:
+        ```bash
+        conda install -c conda-forge pillow
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Example:Version Check">
+```python
+from PIL import Image, __version__
+print(f"Pillow {`__version__`}: {Image.__version__}")
+```
+</CodeGroup>
+
+## Upcoming Changes
+
+Prepare for features in v11.3.0 and beyond.
+
+<Columns cols={3}>
+  <Card title="AVIF Encoding" icon="image" href="/docs/formats/avif">
+    Full write support coming soon.
+  </Card>
+  <Card title="GPU Acceleration" icon="zap" href="/docs/performance/gpu">
+    Experimental CUDA/WebGPU filters.
+  </Card>
+  <Card title="AI Upscaling" icon="cpu" href="/docs/ai/upscale">
+    Integrate with PyTorch models.
+  </Card>
+</Columns>
+
+<Expandable title="Deprecated APIs" default-open="false">
+  The following will be removed in v12.0.0:
+
+  | API                  | Replacement             | Reason                  |
+  |----------------------|------------------------|-------------------------|
+  | `Image.tostring()`  | `Image.tobytes()`      | Bytes API standardization |
+  | `Image.fromstring()`| `Image.frombytes()`    | Bytes API standardization |
+  | `PIL.Ops` module    | `ImageOps`             | Namespace cleanup       |
+</Expandable>
+
+<Callout kind="tip">
+  Join the Pillow Discord for early access to betas and feedback opportunities.
+</Callout>

@@ -1,0 +1,117 @@
+---
+title: Welcome to Pillow Documentation
+description: An overview of Pillow, a platform for organizing and managing project documentation spaces.
+---
+
+## What is Pillow?
+
+Pillow provides a centralized space to organize, manage, and publish your project documentation. You create custom documentation sites with MDX-powered pages, interactive components, and version control integration. Build professional docs quickly without managing servers or complex builds.
+
+Pillow handles rendering, search, analytics, and collaboration, so you focus on content.
+
+## Key Features
+
+Pillow offers powerful tools to streamline your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="Interactive Components" icon="components" href="/docs/components">
+    Use `<Callout>`, `<Tabs>`, `<Steps>`, and more to create engaging docs.
+  </Card>
+  <Card title="MDX Support" icon="code" href="/docs/mdx">
+    Write in Markdown with full JSX support for dynamic content.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="/docs/versions">
+    Track changes with semantic versioning and changelog components.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Start publishing in minutes—import your existing Markdown files directly.
+</Callout>
+
+## Quick Start
+
+Follow these steps to set up your first documentation space.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://pillow-docs.com` with your email or GitHub.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click **New Documentation Space** and name it, e.g., "My Project Docs".
+  </Step>
+  <Step title="Upload Content" icon="upload">
+    Drag your MDX files or connect your GitHub repo for automatic sync.
+  </Step>
+  <Step title="Customize" icon="paint-brush">
+    Set your brand color to `#3B82F6` in space settings.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Generate your site URL and share with your team.
+  </Step>
+</Steps>
+
+## Dashboard Orientation
+
+Navigate the Pillow dashboard efficiently.
+
+<Tabs>
+  <Tab title="Spaces" icon="layout">
+    View all your documentation spaces. Create new ones or edit existing.
+
+    | Action       | Description                     |
+    |--------------|---------------------------------|
+    | Edit         | Open the visual editor          |
+    | Analytics    | View page views and engagement  |
+    | Settings     | Update brand color and themes   |
+  </Tab>
+  <Tab title="Templates" icon="file-text">
+    Start with pre-built templates for APIs, SDKs, or open-source projects.
+  </Tab>
+  <Tab title="Integrations" icon="plug">
+    Connect GitHub, Slack, or custom webhooks for workflows.
+  </Tab>
+</Tabs>
+
+## Customization Examples
+
+Tailor your docs with code snippets.
+
+<CodeGroup tabs="Theme Config,Component Override">
+  ```javascript
+  // theme.config.js
+  export default {
+    brandColor: '#3B82F6',
+    logo: '/logo.png',
+    primaryFont: 'Inter'
+  };
+  ```
+  ```tsx
+  // Custom component example
+  import { Callout } from '@pillow/components';
+
+  <Callout kind="info" emoji="🚀">
+    Your custom content here.
+  </Callout>
+  ```
+</CodeGroup>
+
+## Brand Guidelines
+
+<Expandable title="View Brand Guidelines" default-open="false">
+
+Follow these rules for consistent branding.
+
+- **Primary Color:** `#3B82F6` (use for buttons, links)
+- **Fonts:** Inter for body, SF Pro for headings
+- **Icons:** Lucide library—avoid custom SVGs
+- **Logos:** Download from `/assets/branding`
+
+```mermaid
+graph LR
+    A[Brand Color] --> B[Buttons & Links]
+    C[Fonts] --> D[Headings & Body]
+    E[Icons] --> F[Components]
+```
+
+</Expandable>

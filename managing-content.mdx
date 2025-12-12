@@ -1,0 +1,135 @@
+---
+title: Managing Your Documentation Content
+description: Learn how to create, edit, and organize pages within your Pillow documentation spaces.
+---
+
+## Overview
+
+Pillow provides a flexible system for managing your documentation content. You create new pages, edit existing ones, organize them into folders and sections, integrate version control, and collaborate seamlessly with your team. This guide walks you through each process step by step.
+
+<Columns cols={3}>
+  <Card title="Create Pages" icon="plus" href="#creating-pages">
+    Start fresh with new documentation pages.
+  </Card>
+  <Card title="Organize Content" icon="folder" href="#organizing-content">
+    Structure your docs using folders and sections.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaborating">
+    Work with team members efficiently.
+  </Card>
+</Columns>
+
+## Creating Pages
+
+Follow these steps to create a new page in your Pillow documentation space.
+
+<Steps>
+  <Step title="Navigate to Pages" icon="search">
+    Open your documentation space and select the **Pages** tab from the sidebar.
+  </Step>
+  <Step title="Add New Page" icon="plus">
+    Click **New Page** and choose a template, such as blank or guide.
+  </Step>
+  <Step title="Name and Save" icon="save">
+    Enter a title like `api-reference.mdx`, add a description, and save. Pillow auto-generates the file in your content directory.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use descriptive filenames ending in `.mdx` for better organization and searchability.
+</Callout>
+
+## Editing Content
+
+Edit pages using either the visual editor for quick changes or Markdown/MDX for advanced formatting.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit-3">
+    Select a page and click **Edit**. Use the toolbar to add headings, images, and components. Changes preview in real-time.
+
+    <Image
+      src="https://example.com/visual-editor-screenshot.png"
+      alt="Pillow visual editor interface"
+      width="800"
+      height="500"
+    />
+  </Tab>
+  <Tab title="Markdown Editor" icon="code">
+    Switch to **Source** mode for raw MDX. Add components like `<Callout>` directly.
+
+````mdx
+<Callout kind="info">
+  This is an example of embedded MDX.
+</Callout>
+````
+  </Tab>
+</Tabs>
+
+## Organizing with Folders and Sections
+
+Structure your documentation hierarchically.
+
+<ExpandableGroup>
+  <Expandable title="Folders" default-open="true">
+    Create folders by prefixing page names, e.g., `guides/quickstart.mdx` places it under **Guides > Quickstart**.
+
+    Use a table for common patterns:
+
+    | Structure          | Example Filename       | Result Path          |
+    |--------------------|------------------------|----------------------|
+    | Single page        | `readme.mdx`          | /readme             |
+    | Nested folder      | `api/v1/endpoints.mdx`| /api/v1/endpoints  |
+    | Section grouping   | `changelog/2024.mdx`  | /changelog/2024     |
+  </Expandable>
+  <Expandable title="Sections">
+    Define sections in your navigation config to group pages visually without folders.
+  </Expandable>
+</ExpandableGroup>
+
+## Version Control Basics
+
+Pillow integrates with Git for tracking changes. Commit your documentation like any repo.
+
+<CodeGroup tabs="Bash,PowerShell">
+```bash
+git add docs/managing-content.mdx
+git commit -m "Update content management guide"
+git push origin main
+```
+
+```powershell
+git add docs/managing-content.mdx
+git commit -m "Update content management guide"
+git push origin main
+```
+</CodeGroup>
+
+<Callout kind="info">
+  Enable GitHub integration in space settings to auto-sync changes and view history.
+</Callout>
+
+## Collaborating with Team Members
+
+Invite team members and manage permissions.
+
+<Steps>
+  <Step title="Invite Collaborators" icon="user-plus">
+    Go to **Settings > Members** and add emails. Assign roles: Admin, Editor, or Viewer.
+  </Step>
+  <Step title="Review Changes" icon="eye">
+    Use the **Activity** tab to see edits. Approve pull requests for published spaces.
+  </Step>
+  <Step title="Resolve Conflicts" icon="git-merge">
+    Git handles merges; resolve conflicts in your editor and push.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Create Page] --> B[Edit Content]
+    B --> C[Commit to Git]
+    C --> D[Team Review]
+    D --> E[Merge & Publish]
+```
+
+This workflow ensures smooth collaboration. With these tools, maintain high-quality, up-to-date documentation effortlessly.

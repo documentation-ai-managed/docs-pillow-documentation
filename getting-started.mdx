@@ -1,0 +1,114 @@
+---
+title: Getting Started with Pillow
+description: Quickly set up your first documentation space and begin managing your project docs.
+---
+
+## Overview
+
+Get started with Pillow in minutes. Follow these steps to create your account, set up a documentation space, upload content, and navigate the interface. Pillow provides an intuitive platform for organizing project docs with MDX support.
+
+<Callout kind="tip">
+  New users receive a free tier with unlimited spaces and basic features.
+</Callout>
+
+## Create Your Account
+
+Sign up quickly to access Pillow's documentation tools.
+
+<Steps>
+  <Step title="Visit the Sign-Up Page" icon="user-plus">
+    Go to `https://pillow-docs.com/signup` and enter your email address.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link from Pillow and click it to activate your account.
+  </Step>
+  <Step title="Set Password" icon="lock">
+    Return to the site, create a secure password, and complete the profile setup.
+  </Step>
+</Steps>
+
+## Set Up a New Documentation Space
+
+Organize your project docs into dedicated spaces.
+
+<Steps>
+  <Step title="Create Space" icon="plus">
+    From the dashboard, click **New Space** and name it, e.g., `my-project-docs`.
+  </Step>
+  <Step title="Configure Settings" icon="settings">
+    Select your brand color (`#3B82F6`), add a description, and choose public or private visibility.
+  </Step>
+  <Step title="Save and Publish" icon="save">
+    Save the space. It appears in your sidebar ready for content.
+  </Step>
+</Steps>
+
+## Upload Initial Content
+
+Add your first pages using various methods.
+
+<Tabs>
+  <Tab title="MDX File" icon="file-text">
+    Drag and drop an MDX file or use the upload button.
+    
+    ```mdx
+    ---
+    title: Introduction
+    description: Welcome to the docs.
+    ---
+    
+    ## Hello World
+    
+    Start writing your content here.
+    ```
+  </Tab>
+  <Tab title="Markdown" icon="markdown">
+    Upload Markdown files for automatic conversion.
+    
+    ```markdown
+    # Introduction
+    
+    Welcome to the project.
+    
+    ## Features
+    - Feature one
+    - Feature two
+    ```
+  </Tab>
+  <Tab title="From GitHub" icon="github">
+    Connect your repo and import directly.
+    
+    <CodeGroup tabs="CLI,GitHub UI">
+    ```bash
+    pillow import --repo owner/repo --branch main
+    ```
+    ```bash
+    # In GitHub UI: Connect repo via Pillow integration
+    ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Navigate the Interface
+
+Explore key areas with these navigation cards.
+
+<Columns cols={3}>
+  <Card title="Dashboard" icon="layout" href="/dashboard">
+    View all spaces and recent activity.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="/editor">
+    Write and preview MDX pages in real-time.
+  </Card>
+  <Card title="Publish" icon="globe" href="/publish">
+    Deploy spaces with custom domains.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Navigation Tips" default-open="false">
+  Use the search bar to find pages quickly. Keyboard shortcuts include `<kbd>Ctrl</kbd>+<kbd>K</kbd>` for search and `<kbd>Ctrl</kbd>+<kbd>S</kbd>` to save.
+</Expandable>
+
+<Callout kind="success">
+  Congratulations! Your first space is ready. Explore themes and integrations next.
+</Callout>
